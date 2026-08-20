@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sermon Cross-Reference</title>
+<style>
+:root{--bg:#0f1319;--panel:#171d26;--panel2:#1e2632;--line:#2b3543;--tx:#e8edf4;--dim:#8b98a9;
+ --acc:#3b82f6;--ok:#22c55e;--warn:#f59e0b;--rad:12px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:19px;margin:0 0 2px}
+.sub{font-size:13px;color:var(--dim);margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin-bottom:14px}
+label.f{display:block;font-size:12px;color:var(--dim);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+select,input{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+select:focus,input:focus{outline:none;border-color:var(--acc)}
+optgroup{color:var(--dim);font-style:normal}
+option{color:var(--tx);background:var(--panel2)}
+.pick{display:grid;grid-template-columns:1fr 42px 1fr;gap:9px;align-items:end}
+.swap{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--tx);
+ padding:11px 0;cursor:pointer;font-size:17px;height:44px}
+.swap:hover{border-color:var(--acc)}
+.numrow{margin-top:14px}
+#num{font-size:22px;font-weight:600;text-align:center;letter-spacing:.02em}
+.out{margin-top:14px}
+.big{background:var(--panel2);border:1px solid var(--line);border-radius:var(--rad);padding:18px;text-align:center}
+.big .lbl{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+.big .val{font-size:40px;font-weight:600;line-height:1.15;margin:6px 0 2px;word-break:break-word}
+.big .val.none{font-size:19px;font-weight:400;color:var(--warn)}
+.big .ed{font-size:13px;color:var(--dim)}
+.meta{margin-top:12px;font-size:14px}
+.meta div{padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.meta div:last-child{border-bottom:none}
+.meta b{color:var(--dim);font-weight:400;font-size:12px;text-transform:uppercase;letter-spacing:.05em;min-width:112px;flex:none;padding-top:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl .c{color:var(--dim);white-space:nowrap;width:1%}
+.tbl .v{font-weight:600}
+.tbl tr.hi td{background:rgba(59,130,246,.12)}
+.lg{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;padding-top:10px!important}
+.hint{font-size:13px;color:var(--dim);margin-top:10px}
+.warnbox{background:#2e2410;border:1px solid #5c4715;color:#f4d089;border-radius:10px;padding:11px 13px;font-size:13px;margin-top:12px}
+.note{font-size:13px;color:var(--dim);padding:5px 0}
+.note b{color:var(--tx);font-weight:600}
+.hide{display:none!important}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;border-radius:10px;font:inherit;color:var(--tx);background:var(--panel2);
+ border:1px solid var(--line);padding:11px 8px;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);
+ border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;user-select:none}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.chip .ct{font-size:11px;opacity:.75}
+.sc{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);
+ border-radius:10px;margin-bottom:10px;overflow:hidden}
+.sc .hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 12px;
+ background:var(--panel2);border-bottom:1px solid var(--line)}
+.sc .vs{font-size:13px;color:var(--tx);flex:1;min-width:0}
+.sc .vs i{font-style:italic;color:var(--dim);font-size:12px}
+.sc .dy{font-size:11px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;flex:none}
+.lang{padding:7px 12px;border-top:1px solid var(--line)}
+.lang:first-of-type{border-top:none}
+.lang .lh{font-size:10px;color:var(--acc);text-transform:uppercase;letter-spacing:.09em;font-weight:600;margin-bottom:3px}
+.erow{display:flex;gap:12px;align-items:baseline;padding:2px 0;font-size:14px}
+.erow .en{flex:1;min-width:0}
+.erow .nu{flex:none;font-weight:600;white-space:nowrap;color:var(--acc);font-size:15px}
+.erow .nu i{font-style:normal;color:var(--dim);font-weight:400;font-size:12px;margin-right:2px}
+.none2{color:var(--dim);font-size:13px}
+.tiny{font-size:12px}
+.cnt{font-size:13px;color:var(--dim);margin:0 0 12px}
+h2{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.foot{font-size:12px;color:var(--dim);text-align:center;margin-top:22px;line-height:1.6}
+@media(max-width:520px){.pick{grid-template-columns:1fr;gap:9px}.swap{height:38px}.big .val{font-size:32px}
+ .meta div{flex-direction:column;gap:2px}.meta b{min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sermon Cross-Reference</h1>
+  <p class="sub">Lars Levi Laestadius &middot; postilla to postilla</p>
+
+  <div class="tabs">
+    <button id="tb-cal" class="on" onclick="mode('cal')">By calendar day</button>
+    <button id="tb-num" onclick="mode('num')">By sermon number</button>
+  </div>
+
+  <div id="p-cal">
+    <div class="card">
+      <input id="q2" placeholder="Search a text or a day &mdash; Matt 21, Christmas&hellip;"
+             autocomplete="off" oninput="runCal()" style="margin-bottom:14px;font-size:14px">
+      <label class="f">Church calendar day</label>
+      <select id="day"></select>
+      <div id="dayHint" class="tiny dim" style="margin-top:6px"></div>
+      <label class="f" style="margin-top:15px">Languages &mdash; tap to show</label>
+      <div class="chips" id="langChips"></div>
+    </div>
+    <p class="cnt" id="calCount"></p>
+    <div id="calOut"></div>
+  </div>
+
+  <div id="p-num" class="hide">
+  <div class="card">
+    <div class="pick">
+      <div><label class="f">From</label><select id="from"></select></div>
+      <button class="swap" onclick="swap()" title="Swap">&#8646;</button>
+      <div><label class="f">To</label><select id="to"></select></div>
+    </div>
+    <div class="numrow">
+      <label class="f" id="numLbl">Sermon number</label>
+      <input id="num" inputmode="numeric" autocomplete="off" placeholder="1">
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div id="out" class="out"></div>
+  </div>
+
+  <p class="foot">
+    Source: Sermon Cross-Reference, English, May 2025 &middot; Old Apostolic Lutheran Church<br>
+    312 sermons linked across 19 editions in 10 languages.
+  </p>
+</div>
+
+<script src="sermons.js"></script>
+<script>
+var ED=window.EDITIONS, NOTES=window.NOTES, S=window.SERMONS;
+var BYC={}; ED.forEach(function(e){BYC[e.code]=e;});
+var LANGS=[]; ED.forEach(function(e){if(LANGS.indexOf(e.lang)<0)LANGS.push(e.lang);});
+
+function edLabel(e){return e.name+' — '+e.yr+' ('+e.code+')';}
+function fill(sel,val){
+  sel.innerHTML=LANGS.map(function(L){
+    return '<optgroup label="'+L+'">'+ED.filter(function(e){return e.lang===L;}).map(function(e){
+      return '<option value="'+e.code+'"'+(e.code===val?' selected':'')+'>'+edLabel(e)+'</option>';}).join('')+'</optgroup>';}).join('');
+}
+
+/* a register reference: volume:number + part letter/qualifier */
+function parseRef(s){
+  var m=/^(?:(\d+):)?(\d+)\s*(.*)$/.exec(String(s).trim());
+  if(!m)return {raw:s,vol:null,num:null,part:String(s).trim()};
+  return {raw:s,vol:m[1]||null,num:m[2],part:(m[3]||'').trim()};
+}
+function refMatches(tok,q){
+  var a=parseRef(tok);
+  if(a.num===null)return tok.toLowerCase()===q.toLowerCase();
+  var b=parseRef(q);
+  if(b.num===null)return false;
+  if(a.num!==b.num)return false;
+  if(b.vol&&a.vol&&b.vol!==a.vol)return false;
+  return true;
+}
+function findGroups(code,q){
+  q=String(q).trim(); if(!q)return [];
+  return S.filter(function(s){
+    var l=s.r[code]; if(!l)return false;
+    return l.some(function(t){return refMatches(t,q);});
+  });
+}
+var CAL=window.CALENDAR, SEASONS=[];
+CAL.forEach(function(d){if(SEASONS.indexOf(d.season)<0)SEASONS.push(d.season);});
+var DAYN={}; CAL.forEach(function(d){DAYN[d.id]=d;});
+function dayCount(id){return S.filter(function(s){return s.d.indexOf(id)>=0;}).length;}
+var PICKED=['English','Finnish'];
+
+function mode(m){
+  document.getElementById('tb-num').classList.toggle('on',m==='num');
+  document.getElementById('tb-cal').classList.toggle('on',m==='cal');
+  document.getElementById('p-num').classList.toggle('hide',m!=='num');
+  document.getElementById('p-cal').classList.toggle('hide',m!=='cal');
+  try{localStorage.setItem('xrefmode',m);}catch(e){}
+  if(m==='cal')runCal(); else run();
+}
+function buildCal(){
+  document.getElementById('day').innerHTML=SEASONS.map(function(sn){
+    return '<optgroup label="'+esc(sn)+'">'+CAL.filter(function(d){return d.season===sn;}).map(function(d){
+      var n=dayCount(d.id);
+      return '<option value="'+d.id+'">'+esc(d.name)+' ('+n+')</option>';}).join('')+'</optgroup>';}).join('');
+  drawChips();
+}
+function drawChips(){
+  document.getElementById('langChips').innerHTML=LANGS.map(function(L){
+    return '<div class="chip'+(PICKED.indexOf(L)>=0?' on':'')+'" onclick="tapLang(\''+L+'\')">'+
+      esc(L)+'</div>';}).join('');
+}
+function tapLang(L){
+  var i=PICKED.indexOf(L);
+  if(i>=0)PICKED.splice(i,1); else PICKED.push(L);
+  try{localStorage.setItem('xreflangs',JSON.stringify(PICKED));}catch(e){}
+  drawChips(); runCal();
+}
+
+/* ---- Historic Lutheran (Nordic) church year: Septuagesima..Sundays after Trinity.
+      Not the post-1969 Roman calendar. Used only to preselect a sensible day. ---- */
+var DAYMS=864e5, WEEK=6048e5;
+function U(y,m,d){return Date.UTC(y,m,d);}
+function easterUTC(y){
+  var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,
+      f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,
+      i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+      mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+  return U(y,mo-1,da);
+}
+function advent1UTC(y){                        /* 4th Sunday before Christmas */
+  var x=U(y,11,25),dow=new Date(x).getUTCDay();
+  return x-(dow===0?7:dow)*DAYMS-21*DAYMS;
+}
+function wk(a,b){return Math.round((a-b)/WEEK);}
+function churchDayId(t){                       /* t = a Sunday, UTC ms */
+  var y=new Date(t).getUTCFullYear(), A=advent1UTC(y);
+  if(t>=A){var w=wk(t,A); return w<=3?['adv1','adv2','adv3','adv4'][w]:'sunxmas';}
+  var E=easterUTC(y);
+  if(t===U(y,0,1))return 'newyear';
+  if(t< U(y,0,6))return 'sunny';               /* Jan 2-5 */
+  if(t===U(y,0,6))return 'epiph';
+  var septu=E-63*DAYMS;
+  if(t<septu){var n=wk(t,firstSunOnAfter(U(y,0,7)))+1; return n<=5?'ep'+n:'ep5';}
+  if(t===septu)return 'septu';
+  if(t===E-56*DAYMS)return 'sexa';
+  if(t===E-49*DAYMS)return 'shrove';
+  if(t===E-42*DAYMS)return 'lent1';
+  if(t===E-35*DAYMS)return 'lent2';
+  if(t===E-28*DAYMS)return 'lent3';
+  if(t===E-21*DAYMS)return 'midlent';
+  if(t===E-14*DAYMS)return 'lent5';
+  if(t===E- 7*DAYMS)return 'palm';
+  if(t===E)return 'easter';
+  var aw=wk(t,E);
+  if(aw>=1&&aw<=6)return 'ea'+aw;
+  if(aw===7)return 'pent';
+  if(aw===8)return 'trin';
+  var last=lastSunBefore(advent1UTC(y));
+  if(t===last)return 'judge';
+  var k=aw-8;
+  return 'tr'+(k<1?1:k>27?27:k);
+}
+function firstSunOnAfter(t){var d=new Date(t).getUTCDay();return t+((7-d)%7)*DAYMS;}
+function lastSunBefore(t){var d=new Date(t).getUTCDay();return t-(d===0?7:d)*DAYMS;}
+var FIXED={'0-1':'newyear','0-6':'epiph','1-2':'candle','2-25':'mary','5-24':'johnb',
+ '8-29':'michael','10-1':'allsaints','11-25':'xmas','11-26':'xmas2'};
+function movableId(t,y){
+  var E=easterUTC(y), off=Math.round((t-E)/DAYMS);
+  return {'-3':'holythu','-2':'goodfri','1':'easter2','39':'ascen','50':'pent2'}[String(off)]||null;
+}
+/* the next dated occasion, Sunday or not: Good Friday, Ascension, Christmas... */
+function nextEvent(now){
+  var t=U(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<400;i++,t+=DAYMS){
+    var d=new Date(t), y=d.getUTCFullYear(), id=FIXED[d.getUTCMonth()+'-'+d.getUTCDate()];
+    if(!id) id=movableId(t,y);
+    if(!id&&d.getUTCDay()===0) id=churchDayId(t);
+    if(id&&DAYN[id]) return {id:id,when:t,today:i===0};
+  }
+  return {id:'adv1',when:t,today:false};
+}
+function defaultDay(now){
+  var t=upcomingSunday(now||new Date()), dt=new Date(t);
+  var f=FEAST[dt.getUTCMonth()+'-'+dt.getUTCDate()];
+  var id=(f&&DAYN[f])?f:churchDayId(t);
+  return {id:DAYN[id]?id:'adv1', when:t};
+}
+
+function nrm(x){return String(x).toLowerCase().replace(/[^a-z0-9\u00e4\u00f6\u00e5]/g,'');}
+function searchHits(q){
+  var n=nrm(q); if(!n)return null;
+  return S.filter(function(s){
+    if(s.t.some(function(x){return nrm(x).indexOf(n)>=0;}))return true;
+    if(s.c.some(function(x){return nrm(x).indexOf(n)>=0;}))return true;
+    return s.d.some(function(id){return DAYN[id]&&nrm(DAYN[id].name).indexOf(n)>=0;});
+  });
+}
+function numWord(e){return e.page?'page':'number';}
+function firstRef(s,lang){
+  var eds=ED.filter(function(e){return e.lang===lang&&s.r[e.code];});
+  if(!eds.length)return null;
+  var v=s.r[eds[0].code][0];
+  var m=/(\d+)/.exec(v); return m?parseInt(m[1],10):null;
+}
+function runCal(){
+  var id=document.getElementById('day').value, d=DAYN[id];
+  if(!d)return;
+  var q=(document.getElementById('q2').value||'').trim();
+  var hits=searchHits(q), searching=!!hits;
+  var list=searching?hits:S.filter(function(s){return s.d.indexOf(id)>=0;});
+
+
+  document.getElementById('calCount').innerHTML='<b>'+list.length+'</b> sermon'+(list.length===1?'':'s')+
+    (searching?' matching &ldquo;'+esc(q)+'&rdquo;':' for '+esc(d.name))+
+    (PICKED.length?'':' &middot; <span style="color:var(--warn)">tap a language</span>');
+  document.getElementById('day').style.opacity=searching?0.45:1;
+
+  var h=[];
+  list.forEach(function(s,ix){
+    h.push('<div class="sc"><div class="hd">'+
+      (searching?'<span class="dy">'+esc(s.d.map(function(x){return DAYN[x]?DAYN[x].name:x;}).join(' / '))+'</span>':'')+
+      '<span class="vs">'+(s.t.length?esc(s.t.join('  \u00b7  '))+'  ':'')+
+      '<i>'+esc(s.c.join(' / '))+'</i></span>'+
+      '</div>');
+    LANGS.forEach(function(L){
+      if(PICKED.indexOf(L)<0)return;
+      var eds=ED.filter(function(e){return e.lang===L&&s.r[e.code];});
+      if(!eds.length)return;
+      h.push('<div class="lang"><div class="lh">'+esc(L)+'</div>'+eds.map(function(e){
+        return '<div class="erow"><span class="en">'+esc(e.name)+'</span><span class="nu"><i>'+
+          (e.page?'p.':'no.')+'</i> '+esc(s.r[e.code].join(', '))+'</span></div>';}).join('')+'</div>');
+    });
+    h.push('</div>');
+  });
+  document.getElementById('calOut').innerHTML=h.join('')||
+    '<div class="sc"><div class="lang none2">'+(searching?'Nothing matches that search.':'Nothing listed for this day.')+'</div></div>';
+}
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+function run(){
+  var f=document.getElementById('from').value,
+      tt=document.getElementById('to').value,
+      q=document.getElementById('num').value.trim();
+  var fe=BYC[f], te=BYC[tt];
+  if(!fe||!te)return;
+  document.getElementById('numLbl').textContent = fe.page? (fe.code+' page number') : (fe.code+' sermon number');
+  document.getElementById('num').placeholder = fe.page? 'page' : '1';
+  document.getElementById('hint').innerHTML = fe.code+' has '+fe.n+' '+(fe.page?'sermons, listed by page number':'sermons')+
+    (f===tt?' &middot; <span style="color:var(--warn)">pick two different editions</span>':'');
+  var out=document.getElementById('out');
+  if(!q){out.innerHTML='';return;}
+
+  var g=findGroups(f,q);
+  if(!g.length){
+    out.innerHTML='<div class="big"><div class="lbl">'+esc(te.code)+'</div>'+
+      '<div class="val none">'+esc(fe.code)+' '+esc(q)+' is not in the register</div>'+
+      '<div class="ed">'+(/^\d+$/.test(q)&&+q>fe.n?(fe.code+' only goes to '+fe.n):'Check the number, or try another edition')+'</div></div>';
+    return;
+  }
+  var h=[];
+  g.forEach(function(s){
+    var hit=(s.r[f]||[]).filter(function(t){return refMatches(t,q);});
+    var got=s.r[tt]||[];
+    h.push('<div class="big"><div class="lbl">'+esc(te.code)+' &middot; '+esc(te.lang)+(te.page?' &middot; page':'')+'</div>'+
+      (got.length? '<div class="val">'+got.map(esc).join('  &middot;  ')+'</div>'
+                 : '<div class="val none">No '+esc(te.code)+' equivalent listed</div>')+
+      '<div class="ed">'+esc(te.name)+(te.by?' &middot; '+esc(te.by):'')+' &middot; '+esc(te.yr)+'</div></div>');
+
+    h.push('<div class="card" style="margin-top:12px"><div class="meta">');
+    h.push('<div><b>You asked for</b><span>'+esc(fe.name)+' &middot; '+numWord(fe)+' '+hit.map(esc).join(', ')+'</span></div>');
+    if(s.c.length) h.push('<div><b>Church calendar</b><span>'+s.c.map(esc).join(' / ')+'</span></div>');
+    if(s.t.length) h.push('<div><b>Bible text</b><span>'+s.t.map(esc).join(' &middot; ')+'</span></div>');
+    h.push('</div>');
+
+    h.push('<h2 style="margin-top:16px">Every edition of this sermon</h2><table class="tbl">');
+    var lastL=null;
+    LANGS.forEach(function(L){
+      ED.filter(function(e){return e.lang===L;}).forEach(function(e){
+        var v=s.r[e.code]; if(!v||!v.length)return;
+        if(L!==lastL){h.push('<tr><td class="lg" colspan="2">'+esc(L)+'</td></tr>');lastL=L;}
+        var on=(e.code===tt)||(e.code===f);
+        h.push('<tr'+(on?' class="hi"':'')+'><td class="c">'+esc(e.code)+'</td><td class="v">'+
+          esc(e.name)+' <span style="font-weight:400;color:var(--dim)">'+numWord(e)+' '+
+          v.map(esc).join(', ')+'</span></td></tr>');
+      });
+    });
+    h.push('</table>');
+
+    if(s.n.length){
+      h.push('<h2 style="margin-top:16px">Notes from the register</h2>');
+      s.n.forEach(function(k){h.push('<div class="note"><b>'+esc(k)+'</b> &nbsp;'+esc(NOTES[k]||'')+'</div>');});
+    }
+    h.push('</div>');
+  });
+  if(g.length>1) h.unshift('<div class="warnbox">'+fe.code+' '+esc(q)+
+    ' appears in '+g.length+' places in the register &mdash; partial sermons and reprints. All '+g.length+' are below.</div>');
+  out.innerHTML=h.join('');
+}
+function swap(){
+  var a=document.getElementById('from'),b=document.getElementById('to');
+  var t=a.value; a.value=b.value; b.value=t; save(); run();
+}
+function save(){try{localStorage.setItem('xref',JSON.stringify({
+  f:document.getElementById('from').value,t:document.getElementById('to').value}));}catch(e){}}
+
+(function(){
+  var p={f:'III',t:'SI-III'};
+  try{var r=localStorage.getItem('xref'); if(r){r=JSON.parse(r); if(BYC[r.f]&&BYC[r.t])p=r;}}catch(e){}
+  fill(document.getElementById('from'),p.f);
+  fill(document.getElementById('to'),p.t);
+  document.getElementById('from').onchange=function(){save();run();};
+  document.getElementById('to').onchange=function(){save();run();};
+  document.getElementById('num').oninput=run;
+  buildCal();
+  try{var pl=localStorage.getItem('xreflangs'); if(pl){pl=JSON.parse(pl);
+    if(pl&&pl.length!==undefined)PICKED=pl.filter(function(L){return LANGS.indexOf(L)>=0;});}}catch(e){}
+  var dflt=nextEvent(new Date());
+  document.getElementById('day').value=dflt.id;
+  try{
+    var dt=new Date(dflt.when),
+        MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    document.getElementById('dayHint').textContent=(dflt.today?'today: ':'next: ')+
+      (DAYN[dflt.id]?DAYN[dflt.id].name:'')+' \u00b7 '+
+      WD[dt.getUTCDay()]+' '+dt.getUTCDate()+' '+MN[dt.getUTCMonth()]+' '+dt.getUTCFullYear();
+  }catch(e){}
+  drawChips();
+  document.getElementById('day').onchange=runCal;
+  var m='cal'; try{var sm=localStorage.getItem('xrefmode'); if(sm==='num')m='num';}catch(e){}
+  mode(m);
+  if(m==='num')document.getElementById('num').focus();
+})();
+</script>
+</body>
+</html>
