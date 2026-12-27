@@ -121,8 +121,8 @@ h2{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em
   </div>
 
   <p class="foot">
-    Source: Sermon Cross-Reference, English, May 2025 &middot; Old Apostolic Lutheran Church<br>
-    312 sermons linked across 19 editions in 10 languages.
+    Source: Sermon Register (sortable spreadsheet), December 2026 &middot; Old Apostolic Lutheran Church<br>
+    <span id="footCount"></span>
   </p>
 </div>
 
@@ -132,7 +132,10 @@ var ED=window.EDITIONS, NOTES=window.NOTES, S=window.SERMONS;
 var BYC={}; ED.forEach(function(e){BYC[e.code]=e;});
 var LANGS=[]; ED.forEach(function(e){if(LANGS.indexOf(e.lang)<0)LANGS.push(e.lang);});
 
-function edLabel(e){return e.name+' — '+e.yr+' ('+e.code+')';}
+document.getElementById('footCount').textContent=
+  S.length+' sermons linked across '+ED.length+' editions in '+LANGS.length+' languages.';
+
+function edLabel(e){return e.name+(e.yr?' — '+e.yr:'')+' ('+e.code+')';}
 function fill(sel,val){
   sel.innerHTML=LANGS.map(function(L){
     return '<optgroup label="'+L+'">'+ED.filter(function(e){return e.lang===L;}).map(function(e){
@@ -145,14 +148,22 @@ function parseRef(s){
   if(!m)return {raw:s,vol:null,num:null,part:String(s).trim()};
   return {raw:s,vol:m[1]||null,num:m[2],part:(m[3]||'').trim()};
 }
+function noZeros(x){return x&&x.replace(/^0+(?=\d)/,'');}   /* "014" and "14" are the same number */
 function refMatches(tok,q){
   var a=parseRef(tok);
   if(a.num===null)return tok.toLowerCase()===q.toLowerCase();
   var b=parseRef(q);
   if(b.num===null)return false;
-  if(a.num!==b.num)return false;
-  if(b.vol&&a.vol&&b.vol!==a.vol)return false;
+  if(noZeros(a.num)!==noZeros(b.num))return false;
+  if(b.vol&&a.vol&&noZeros(b.vol)!==noZeros(a.vol))return false;
   return true;
+}
+/* true when the edition is simply numbered 1..n, so "only goes to n" is a fair thing to say.
+   Not so for page numbers (PW, H), article numbers (F, IA), volumes (FR) or 1A/1B parts (SW). */
+function countsToN(e){
+  var top=0;
+  S.forEach(function(s){(s.r[e.code]||[]).forEach(function(t){top=Math.max(top,+parseRef(t).num||0);});});
+  return top===e.n;
 }
 function findGroups(code,q){
   q=String(q).trim(); if(!q)return [];
@@ -333,7 +344,7 @@ function run(){
   if(!g.length){
     out.innerHTML='<div class="big"><div class="lbl">'+esc(te.code)+'</div>'+
       '<div class="val none">'+esc(fe.code)+' '+esc(q)+' is not in the register</div>'+
-      '<div class="ed">'+(/^\d+$/.test(q)&&+q>fe.n?(fe.code+' only goes to '+fe.n):'Check the number, or try another edition')+'</div></div>';
+      '<div class="ed">'+(/^\d+$/.test(q)&&+q>fe.n&&countsToN(fe)?(fe.code+' only goes to '+fe.n):'Check the number, or try another edition')+'</div></div>';
     return;
   }
   var h=[];
@@ -343,7 +354,7 @@ function run(){
     h.push('<div class="big"><div class="lbl">'+esc(te.code)+' &middot; '+esc(te.lang)+(te.page?' &middot; page':'')+'</div>'+
       (got.length? '<div class="val">'+got.map(esc).join('  &middot;  ')+'</div>'
                  : '<div class="val none">No '+esc(te.code)+' equivalent listed</div>')+
-      '<div class="ed">'+esc(te.name)+(te.by?' &middot; '+esc(te.by):'')+' &middot; '+esc(te.yr)+'</div></div>');
+      '<div class="ed">'+esc(te.name)+(te.by?' &middot; '+esc(te.by):'')+(te.yr?' &middot; '+esc(te.yr):'')+'</div></div>');
 
     h.push('<div class="card" style="margin-top:12px"><div class="meta">');
     h.push('<div><b>You asked for</b><span>'+esc(fe.name)+' &middot; '+numWord(fe)+' '+hit.map(esc).join(', ')+'</span></div>');
@@ -379,12 +390,15 @@ function swap(){
   var a=document.getElementById('from'),b=document.getElementById('to');
   var t=a.value; a.value=b.value; b.value=t; save(); run();
 }
-function save(){try{localStorage.setItem('xref',JSON.stringify({
+function save(){try{localStorage.setItem('xref',JSON.stringify({v:2,
   f:document.getElementById('from').value,t:document.getElementById('to').value}));}catch(e){}}
 
 (function(){
   var p={f:'III',t:'SI-III'};
-  try{var r=localStorage.getItem('xref'); if(r){r=JSON.parse(r); if(BYC[r.f]&&BYC[r.t])p=r;}}catch(e){}
+  try{var r=localStorage.getItem('xref'); if(r){r=JSON.parse(r);
+    /* saved before the Dec 2026 register (no v): PI-II then meant the Finnish Panula, now PI-II2 */
+    if(!r.v){if(r.f==='PI-II')r.f='PI-II2'; if(r.t==='PI-II')r.t='PI-II2';}
+    if(BYC[r.f]&&BYC[r.t])p=r;}}catch(e){}
   fill(document.getElementById('from'),p.f);
   fill(document.getElementById('to'),p.t);
   document.getElementById('from').onchange=function(){save();run();};
