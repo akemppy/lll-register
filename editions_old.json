@@ -1,0 +1,174 @@
+[
+ {
+  "code": "III*",
+  "lang": "English",
+  "title": "Third Postilla",
+  "yr": "2025",
+  "n": 99,
+  "name": "Third Postilla 2025",
+  "by": ""
+ },
+ {
+  "code": "III",
+  "lang": "English",
+  "title": "Third Postilla",
+  "yr": "1924/1936/1967/2001",
+  "n": 99,
+  "name": "Third Postilla 1924-2001",
+  "by": ""
+ },
+ {
+  "code": "IV",
+  "lang": "English",
+  "title": "Fourth Postilla",
+  "yr": "1985/2008",
+  "n": 67,
+  "name": "Fourth Postilla",
+  "by": ""
+ },
+ {
+  "code": "V",
+  "lang": "English",
+  "title": "Fifth Postilla",
+  "yr": "2019",
+  "n": 61,
+  "name": "Fifth Postilla",
+  "by": ""
+ },
+ {
+  "code": "NP",
+  "lang": "English",
+  "title": "New Postilla",
+  "yr": "1925/1960/2001",
+  "n": 97,
+  "name": "New Postilla",
+  "by": ""
+ },
+ {
+  "code": "SI-III",
+  "lang": "Finnish",
+  "title": "Saarnat I–III",
+  "yr": "1998/2000",
+  "n": 466,
+  "name": "Saarnat I-III",
+  "by": ""
+ },
+ {
+  "code": "PI-II",
+  "lang": "Finnish",
+  "title": "Postilla, A.K. Panula",
+  "yr": "1964",
+  "n": 364,
+  "name": "Postilla (Panula)",
+  "by": "A. K. Panula"
+ },
+ {
+  "code": "SW",
+  "lang": "Swedish",
+  "title": "Postilla, Sam Wettainen",
+  "yr": "1985",
+  "n": 151,
+  "name": "Postilla (Wettainen)",
+  "by": "Sam Wettainen"
+ },
+ {
+  "code": "FR",
+  "lang": "Swedish",
+  "title": "Fadersrösten, Sam Wettainen",
+  "yr": "1960–1989",
+  "n": 116,
+  "name": "Fadersrösten",
+  "by": "Sam Wettainen"
+ },
+ {
+  "code": "B",
+  "lang": "Swedish",
+  "title": "Evangeliepostilla, P. Boreman",
+  "yr": "1957",
+  "n": 84,
+  "name": "Evangeliepostilla",
+  "by": "P. Boreman"
+ },
+ {
+  "code": "P",
+  "lang": "Swedish",
+  "title": "Predikningar, J. Pietiläinen",
+  "yr": "1967",
+  "n": 51,
+  "name": "Predikningar",
+  "by": "J. Pietiläinen"
+ },
+ {
+  "code": "RRS",
+  "lang": "Norwegian",
+  "title": "Prekensamling I–III, R. Rustholkarhu-Sund",
+  "yr": "1984/1988/1993",
+  "n": 249,
+  "name": "Prekensamling I-III",
+  "by": "R. Rustholkarhu-Sund"
+ },
+ {
+  "code": "AB",
+  "lang": "Norwegian",
+  "title": "Tredie Postille / Kirkepostille, A. Börresen",
+  "yr": "1948/1953",
+  "n": 80,
+  "name": "Tredie Postille",
+  "by": "A. Börresen"
+ },
+ {
+  "code": "PW",
+  "lang": "Sámi",
+  "title": "Poasttal, P. Wigelius",
+  "yr": "1988",
+  "n": 65,
+  "page": 1,
+  "name": "Poasttal",
+  "by": "P. Wigelius"
+ },
+ {
+  "code": "JH",
+  "lang": "German",
+  "title": "Predigten, J. Heinonen",
+  "yr": "1995",
+  "n": 23,
+  "name": "Predigten",
+  "by": "J. Heinonen"
+ },
+ {
+  "code": "Sp",
+  "lang": "Russian",
+  "title": "Sbornik propovedej",
+  "yr": "1999",
+  "n": 23,
+  "name": "Sbornik propovedej",
+  "by": ""
+ },
+ {
+  "code": "Pr",
+  "lang": "Russian",
+  "title": "Propovedi",
+  "yr": "2010",
+  "n": 113,
+  "name": "Propovedi",
+  "by": ""
+ },
+ {
+  "code": "Spr",
+  "lang": "Latvian",
+  "title": "Sprediķi, Edīte Didrihsone",
+  "yr": "2011",
+  "n": 113,
+  "name": "Sprediķi",
+  "by": "Edīte Didrihsone"
+ },
+ {
+  "code": "Ju",
+  "lang": "Estonian",
+  "title": "Jutlustekogu, Urmas Oras",
+  "yr": "2014",
+  "n": 113,
+  "name": "Jutlustekogu",
+  "by": "Urmas Oras"
+ }
+]
