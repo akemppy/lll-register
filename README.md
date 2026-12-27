@@ -1,46 +1,81 @@
 # Sermon Cross-Reference
 
 Pick a postilla, type a sermon number, get the matching number in another postilla.
-Lars Levi Laestadius sermons, 19 editions, 10 languages.
+Lars Levi Laestadius sermons, 25 editions, 10 languages.
 
-Two files, no build step, no server, no database.
+The app is two files: no build step, no server, no database.
 
 - `index.html` — the whole app
-- `sermons.js` — 312 linked sermons generated from the register
-- `source-register-2025-05.docx` — the register it was built from (kept for regeneration)
+- `sermons.js` — 476 sermons, generated from the register
 
-Source: *Sermon Cross-Reference, English, May 2025* — Old Apostolic Lutheran Church.
+Only needed to regenerate the data:
+
+- `source-register-2026-12.xlsx` — the register it was built from
+- `build_sermons.py` — reads the spreadsheet, writes `sermons.js`
+- `build_calendar_map.py` — register day spellings → calendar days
+- `editions_old.json` — details of the 19 editions carried over from the May 2025 build
+
+Source: *Sermon Register - Sortable* spreadsheet, December 2026 (last modified
+2026-12-17) — Old Apostolic Lutheran Church. It replaces *Sermon Cross-Reference, English,
+May 2025*, which gave 312 sermons in 19 editions.
 
 ## Editions, in dropdown order
 English first, then Finnish, then Swedish, then the rest.
 
-| Lang | Codes |
-|---|---|
-| English | III* (2025), III (1924/1936/1967/2001), IV (1985/2008), V (2019), NP (1925/1960/2001) |
-| Finnish | SI-III (Saarnat I–III), PI-II (Panula) |
-| Swedish | SW (Wettainen), FR (Fadersrösten), B (Boreman), P (Pietiläinen) |
-| Norwegian | RRS, AB |
-| Sámi | PW — listed by PAGE number, not sermon number |
-| German | JH |
-| Russian | Sp, Pr |
-| Latvian | Spr |
-| Estonian | Ju |
+| Lang | Code | Name in the app | Printed |
+|---|---|---|---|
+| English | III* | Third Postilla 2025 | 2025 |
+| English | III | Third Postilla 1924-2001 | 1924/1936/1967/2001 |
+| English | IV | Fourth Postilla | 1985/2008 |
+| English | V | Fifth Postilla | 2019 |
+| English | NP* (new) | New Postilla 2023/2026 | 2023/2026 |
+| English | NP | New Postilla 1925-2001 | 1925/1960/2001 |
+| English | H (new) | House Postilla Sermons — by PAGE number | 1894/1939, addition 1986/2002 |
+| English | F (new) | The Fathers Voice I-III | 1992/1998/2007 |
+| English | LP (new) | The Little Postilla | 2010 |
+| Finnish | SI-III | Saarnat I-III | 1998/2000 |
+| Finnish | PI-II2 (was PI-II) | Postilla (Panula) | 1964 |
+| Finnish | IA (new) | Isän Ääni | no year given |
+| Swedish | SW | Postilla (Wettainen) | 1985 |
+| Swedish | FR | Fadersrösten | 1960–1989 |
+| Swedish | B | Evangeliepostilla (Boreman) | 1957 |
+| Swedish | P | Predikningar (Pietiläinen) | 1967 |
+| Swedish & Norwegian | PI-II (new) | Postilla (Biblioteca Laestadiana) | 2026 |
+| Norwegian | RRS | Prekensamling I-III | 1984/1988/1993 |
+| Norwegian | AB | Tredie Postille | 1948/1953 |
+| Sámi | PW | Poasttal — by PAGE number | 1988 |
+| German | JH | Predigten | 1995 |
+| Russian | Sp | Sbornik propovedej | 1999 |
+| Russian | Pr | Propovedi | 2010 |
+| Latvian | Spr | Sprediķi | 2011 |
+| Estonian | Ju | Jutlustekogu | 2014 |
+
+**PI-II changed meaning.** It used to be the Finnish Panula postilla. The new register gives
+PI-II to the 2026 Biblioteca Laestadiana postilla and calls Panula PI-II2. A selection saved
+in the browser before the change is read as PI-II2, so returning users still see Panula.
+Selections saved since carry `v:2` and are taken as they are, so picking the new PI-II sticks.
+
+Some of the register's own endnotes still use the old code: N1 ("PI-II 360"), N20 ("129
+contained in 122"), N21 ("PI-II 278") and N22 ("PI-II 363") all mean Panula, now PI-II2. They
+are shown as the register prints them.
 
 ## How the lookup works
-The register is five tables, one per English postilla. Each row lists that English
-sermon's number alongside every non-English edition — but never alongside another
-English edition. So English→English needs a join.
+The new register is one sortable table with one row per sermon, and every edition,
+English ones included, is a column. A lookup reads across the row. No join between tables
+is needed, and the build does none: 476 rows, 476 sermons.
 
-The build groups rows into single sermons by exact shared reference: if two rows both
-say `SI-III 132`, they are the same sermon. 425 register rows collapse into 312
-sermons. This is what makes III→V work, and it reproduces the register's own endnotes
-(E5 "III 64 contained in V 54", E3 "NP 73 second half same as V 35") without those
-being coded by hand.
+The May 2025 register was five tables, one per English postilla, so the old build had to
+join rows that shared a reference. That join also merged some different sermons, through
+shared `RS (B)` mission-supplement references. Rows it had merged are now separate wherever
+the new register lists them separately. For example NP 41 and NP 91 used to be one entry;
+they are now two, both carrying endnote E1 "NP 41 same as NP 91".
 
 Reference forms are preserved as printed: `13B` and `3A` are sub-parts, `(B)` beginning
 only, `(E)` end only, `(M)` middle, `80:3` is volume 80 sermon 3, `RS`/`SB` are the
 one-off mission-supplement printings. Typing a plain number matches all of its
-qualified forms, so `73` finds `73 (E)`.
+qualified forms, so `73` finds `73 (E)`. `H` is page then sermon number, `43(3)`; `F` and
+`IA` are article then book number, `220(II)`. Leading zeros were stripped from the data
+("014" → "14") and are ignored in what you type, so `014` and `14` both work.
 
 A blank cell in the register means no equivalent is listed — the app says so rather
 than guessing.
@@ -58,9 +93,10 @@ Cards are deliberately spare: one header line carrying the Bible text and, itali
 beside it, the register's own wording of the day; then book name and number grouped by
 language. Nothing else — no authors, years or codes.
 Book names alone identify the edition ("Third Postilla 2025" vs "Third Postilla
-1924-2001"); no two are the same. Numbers are labelled "no. 12", or "p. 9" for Sámi, which
-is indexed by page. A language with no entry is simply left out. Separate cards are always
-separate sermons; adding a language adds rows inside a card, never a card.
+1924-2001", "New Postilla 2023/2026" vs "New Postilla 1925-2001"); no two are the same.
+Numbers are labelled "no. 12", or "p. 9" for the two editions indexed by page, Sámi PW and
+House Postilla H. A language with no entry is simply left out. Each card is one row of the
+register; adding a language adds rows inside a card, never a card.
 
 A search box above the picker matches Bible text, day names and the register's own
 wording, ignoring spaces and case — "Matt21" finds "Matt 21:1-9". Results span the whole
@@ -88,10 +124,20 @@ Pentecost, Trinity Sunday, Advent 1 and Judgement Sunday.
 **By sermon number** — pick two editions, type a number, get the match.
 
 ## Calendar cleanup
-The register writes the same day several different ways. 105 distinct strings collapse to
-**91 canonical days**, ordered by the church year (Advent through After Trinity, then feast
+The register writes the same day several different ways. `build_calendar_map.py` maps 105
+spellings to 91 canonical days, and `build_sermons.py` adds six new ones, for **97 canonical
+days**, ordered by the church year (Advent through After Trinity, then feast
 days, rogation and prayer days, and non-calendar occasions like Communion and Reading
 Examination sermons).
+
+The six new occasions, all under "Other occasions": Catechism Sermon, Communion Sermon for
+the Dying, Possibly a Confirmation Sermon, Sermon, Sermon Excerpts, and Day of Mourning for
+King Oscar I.
+
+**Second occasions.** Some rows carry another occasion in parentheses, such as "3rd after
+Epiphany (2nd Rogation Day)". The sermon is then listed under both days. 75 sermons are
+listed under more than one day. Three rows (F 75(I), 91(I) and 123(II)) have no calendar day,
+so they turn up only through search or number lookup.
 
 12 merges, including:
 
@@ -111,9 +157,10 @@ Examination sermons).
 | 2nd Day of Pentecost | 2nd Pentecost Day, 2nd Day of Pentecost |
 
 **The register's own wording is still shown on every sermon**, so if a merge is wrong you
-can see it rather than having it hidden. The mapping is `build_calendar_map.py`; every one
-of the 105 strings is mapped explicitly, and the build fails if a new register introduces
-one that isn't.
+can see it rather than having it hidden. The mapping is explicit, and the build
+does not fail on a spelling it doesn't know: it leaves that occasion off and prints it under
+"skipped parts". Two are skipped today, "Penultimate Sunday" and "St Bartholomew's Sunday";
+the sermons concerned are still listed under their other occasion.
 
 Kept deliberately separate, by Alex's call (2026-08-18): **Mary's Day** and **Day of
 Annunciation** are two days, not one. *2nd in Mid-Lent* is likewise its own day rather
@@ -123,5 +170,12 @@ One merge is a judgement call worth knowing: *3rd after Advent* into *3rd in Adv
 since Advent Sundays are counted "in" and this reads as a slip.
 
 ## Regenerating
-The extractor lives in the chat transcript that built this. Re-run it against a newer
-register .docx to rebuild `sermons.js`. Nothing else changes.
+Needs Python 3 with `openpyxl`.
+
+    python3 build_sermons.py
+
+This reads `source-register-2026-12.xlsx` and overwrites `sermons.js`. For a newer register,
+change the file name in the script, run it, and check the "skipped parts" line for day
+spellings that need mapping. Edition names, years and counts are set in the script. The
+sermon, edition and language counts in the app's footer are worked out from the data; its
+source line is text in `index.html`.
