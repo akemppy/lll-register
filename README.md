@@ -1,7 +1,8 @@
-# Sermon Cross-Reference
+# Sermon Register
 
-Pick a postilla, type a sermon number, get the matching number in another postilla.
-Lars Levi Laestadius sermons, 25 editions, 10 languages.
+Find a Lars Levi Laestadius sermon by church day, Bible text, or book and number, and see
+its number in every other postilla. 25 editions, 9 languages. Live at
+https://lll-register.netlify.app.
 
 The app is two files: no build step, no server, no database.
 
@@ -51,9 +52,7 @@ English first, then Finnish, then Swedish, then the rest.
 | Estonian | Ju | Jutlustekogu | 2014 |
 
 **PI-II changed meaning.** It used to be the Finnish Panula postilla. The new register gives
-PI-II to the 2026 Biblioteca Laestadiana postilla and calls Panula PI-II2. A selection saved
-in the browser before the change is read as PI-II2, so returning users still see Panula.
-Selections saved since carry `v:2` and are taken as they are, so picking the new PI-II sticks.
+PI-II to the 2026 Biblioteca Laestadiana postilla and calls Panula PI-II2.
 
 Some of the register's own endnotes still use the old code: N1 ("PI-II 360"), N20 ("129
 contained in 122"), N21 ("PI-II 278") and N22 ("PI-II 363") all mean Panula, now PI-II2. They
@@ -72,44 +71,53 @@ they are now two, both carrying endnote E1 "NP 41 same as NP 91".
 
 Reference forms are preserved as printed: `13B` and `3A` are sub-parts, `(B)` beginning
 only, `(E)` end only, `(M)` middle, `80:3` is volume 80 sermon 3, `RS`/`SB` are the
-one-off mission-supplement printings. Typing a plain number matches all of its
-qualified forms, so `73` finds `73 (E)`. `H` is page then sermon number, `43(3)`; `F` and
+one-off mission-supplement printings. The page says these in words: "8, beginning only",
+"vol. 71, no. 4", "page 43, sermon 3". Typing a plain number matches all of its
+qualified forms, so `73` finds `73 (E)`; typing `13B` finds only 13B. `H` is page then sermon number, `43(3)`; `F` and
 `IA` are article then book number, `220(II)`. Leading zeros were stripped from the data
 ("014" → "14") and are ignored in what you type, so `014` and `14` both work.
 
 A blank cell in the register means no equivalent is listed — the app says so rather
 than guessing.
 
-## Two modes
+## The page
+One screen, rebuilt 2026-12-28. The two tabs, the From/To pickers and the wall of language
+buttons are gone.
 
-**By calendar day** (first tab, and the default)
+**The day.** Opens on the **next occasion**, worked out from today's date, not just the next
+Sunday: if Good Friday, Ascension Day, Christmas or Epiphany comes first, that is what it
+opens on, with its date. The arrows step through the dated days in order. When a feast lands
+on a Sunday the arrows stop on both. Tapping the day's name opens the list of all days. A day
+with no sermons (Holy Thursday in this register) is never offered.
 
-Opens on the **next occasion**, worked out from today's date — not just the next Sunday.
-If Good Friday, Ascension Day, Christmas or Epiphany comes first, that is what it opens on,
-and a small line names it with its date - "next: Good Friday - Fri 3 Apr 2026". Pick any other day from the dropdown, then tap
-languages to show.
+**Languages.** One line says which are showing; Change opens the buttons. Picks are
+remembered. The postilla printed in Swedish and Norwegian shows under either, so it has no
+button of its own. Sermons with nothing in the picked languages are counted in a line at the
+bottom ("3 more not in Latvian") instead of shown as empty cards.
 
-Cards are deliberately spare: one header line carrying the Bible text and, italicised
-beside it, the register's own wording of the day; then book name and number grouped by
-language. Nothing else — no authors, years or codes.
-Book names alone identify the edition ("Third Postilla 2025" vs "Third Postilla
-1924-2001", "New Postilla 2023/2026" vs "New Postilla 1925-2001"); no two are the same.
-Numbers are labelled "no. 12", or "p. 9" for the two editions indexed by page, Sámi PW and
-House Postilla H. A language with no entry is simply left out. Each card is one row of the
-register; adding a language adds rows inside a card, never a card.
+**Search**, one box:
+- a day: `Christmas`, `1st after Trinity`
+- a Bible text: `Matt 21`, `Matt21`, `matthew 21:9`, `1 John 2`. Chapter and verse are read as
+  numbers, so `Matt 2` is chapter 2 and never chapter 21.
+- a book and number: `Third Postilla 54`, `panula 33`, or the register's code, `III 54`. The
+  line asked for is highlighted. Tapping the empty box, or typing just a book's name, lists
+  the books to tap.
+- a number alone: that number in every book showing.
 
-A search box above the picker matches Bible text, day names and the register's own
-wording, ignoring spaces and case — "Matt21" finds "Matt 21:1-9". Results span the whole
-register and each card shows which day it belongs to. Clearing the box returns to the day.
+A register code wins over a Bible book (`Pr 3` is Propovedi, `Prov 3` is Proverbs), and a Bible
+book wins over part of a book's name.
 
-Language chips are unlabelled - just the language name, no counts. Language picks and the
-last tab used are remembered.
+**A sermon.** Bible text, then book and number by language, with no authors or years. Tapping it
+opens every book it is in, with the register's codes, and the register's notes. The register's
+own wording of the day shows only when it says something the day's name doesn't.
+
+Light or dark follows the phone or computer.
 
 ## The church calendar
 `churchDayId()` implements the historic Nordic Lutheran year the register is written
 in — Septuagesima, Sexagesima, Shrove, Mid-Lent, and Sundays after Trinity — not the
 post-1969 Roman calendar. Easter comes from the Gregorian computus; Advent 1 is the fourth
-Sunday before Christmas. `nextEvent()` walks forward from today and returns the first dated occasion, whether it
+Sunday before Christmas. `walk()` steps from today to the first dated occasion, whether it
 falls on a Sunday or not: fixed feasts (New Year, Epiphany, Candlemas, Mary's Day,
 St John the Baptist, St Michael's, All Saints, Christmas, 2nd Christmas Day), movable
 weekday observances (Holy Thursday, Good Friday, 2nd Easter Day, Ascension, 2nd Day of
@@ -120,8 +128,6 @@ them would be wrong.
 Verified against known dates and across 2020-2040: every Sunday maps to a real day in the
 list, Advent 1 always lands between 27 Nov and 3 Dec, and each year has exactly one Easter,
 Pentecost, Trinity Sunday, Advent 1 and Judgement Sunday.
-
-**By sermon number** — pick two editions, type a number, get the match.
 
 ## Calendar cleanup
 The register writes the same day several different ways. `build_calendar_map.py` maps 105
@@ -156,8 +162,8 @@ so they turn up only through search or number lookup.
 | Sunday after Christmas | Sunday after Christmas, 1st after Christmas |
 | 2nd Day of Pentecost | 2nd Pentecost Day, 2nd Day of Pentecost |
 
-**The register's own wording is still shown on every sermon**, so if a merge is wrong you
-can see it rather than having it hidden. The mapping is explicit, and the build
+**The register's own wording is shown wherever it differs from the day's name**, so if a merge
+is wrong you can see it rather than having it hidden. The mapping is explicit, and the build
 does not fail on a spelling it doesn't know: it leaves that occasion off and prints it under
 "skipped parts". Two are skipped today, "Penultimate Sunday" and "St Bartholomew's Sunday";
 the sermons concerned are still listed under their other occasion.
