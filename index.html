@@ -54,21 +54,18 @@ h1{font-size:20px;line-height:1.3;margin:0}
 .grp{font:600 21px/1.25 var(--title);margin:16px 0 7px}
 .show+#out .grp:first-child{margin-top:4px}
 .s{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;margin-bottom:8px;overflow:hidden}
-.s.tap{cursor:pointer}
 .hd{background:var(--field);padding:6px 12px}
 .s h3{font-size:16px;line-height:1.35;margin:0}
-.s h3 button{font-weight:inherit;text-align:left}
 .as{margin:0;font-size:14px;color:var(--dim)}
 .sec{padding:4px 12px;border-top:1px solid var(--line)}
 .lg{margin:0;font-size:14px;color:var(--acc)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:0;font-size:16px;line-height:1.6}
 .row.hit{background:var(--tint);margin:0 -8px;padding:0 8px;border-radius:6px}
-.row .code{color:var(--dim);font-size:14px;margin-left:6px;white-space:nowrap}
 .row .no{text-align:right;color:var(--dim);font-size:14px}
 .row .no b{font-size:18px;color:var(--acc);font-variant-numeric:tabular-nums}
 .row .one{white-space:nowrap}
-.notes{font-size:15px}
-.notes p{margin:0 0 2px;white-space:pre-line}
+.notes{font-size:14px;color:var(--dim)}
+.notes p{margin:0;white-space:pre-line}
 .msg{padding:18px 0;margin:0}
 .more{color:var(--dim);padding:14px 0;margin:0}
 .foot{font-size:15px;color:var(--dim);margin-top:34px}
@@ -338,9 +335,9 @@ function byNumber(eds,ref,any){
 }
 
 /* ---- The page ---- */
-var MAIN=['English','Finnish','Swedish'], PICKED=['English'], OPEN={}, cur=null, view=null, first=null, backTo=null;
+var MAIN=['English','Finnish','Swedish'], PICKED=['English'], cur=null, view=null, first=null, backTo=null;
 function isShown(e){return e.langs.some(function(L){return PICKED.indexOf(L)>=0;});}
-function setDay(id,when){cur={id:id,when:when};OPEN={};$('q').value='';draw();}
+function setDay(id,when){cur={id:id,when:when};$('q').value='';draw();}
 
 /* the register's own wording, when it says something the day's name doesn't */
 function wording(s,id){
@@ -348,23 +345,22 @@ function wording(s,id){
   return s.c.filter(function(c){return bare(c)!==bare(DAYN[id]?DAYN[id].name:'');}).join(' / ');
 }
 function sermon(s,id,res){
-  var all=ED.filter(function(e){return s.r[e.code];}), open=!!OPEN[s.i],
-      hit=function(e){return !!(res&&res.eds&&res.eds.indexOf(e)>=0&&hasRef(s,e,res.ref));},
-      show=all.filter(function(e){return open||isShown(e)||hit(e);}),
+  var hit=function(e){return !!(res&&res.eds&&res.eds.indexOf(e)>=0&&hasRef(s,e,res.ref));},
+      show=ED.filter(function(e){return s.r[e.code]&&(isShown(e)||hit(e));}),
       notes=s.n.map(function(k){return NOTES[k];}).filter(function(n){return n&&n!=='n/a';}),
-      more=ED.filter(function(e){return s.r[e.code]&&!isShown(e)&&!hit(e);}).length, can=more||notes.length, w=wording(s,id), lang='', h='', text=esc(s.t.join(' and ')||'No text'),
+      w=wording(s,id), lang='', h='',
       plain=PICKED.length===1&&show.every(function(e){return e.lang===PICKED[0];});     /* one language: its button already says so */
-  h+='<div class="hd"><h3>'+(can?'<button type="button" aria-expanded="'+open+'">'+text+'</button>':text)+'</h3>';
+  h+='<div class="hd"><h3>'+esc(s.t.join(' and ')||'No text')+'</h3>';
   if(w)h+='<p class="as">Listed as '+esc(w)+'</p>';
   h+='</div>';
   show.forEach(function(e){
     if(e.lang!==lang){h+=(lang?'</div>':'')+'<div class="sec">'+(plain?'':'<p class="lg">'+esc(e.langs.join(' and '))+'</p>');lang=e.lang;}
-    h+='<div class="row'+(hit(e)?' hit':'')+'"><span>'+esc(e.name)+(open?'<span class="code">'+esc(e.code)+'</span>':'')+
-      '</span><span class="no">'+s.r[e.code].map(function(t){return sayRef(e,t);}).join('<br>')+'</span></div>';
+    h+='<div class="row'+(hit(e)?' hit':'')+'"><span>'+esc(e.name)+'</span><span class="no">'+
+      s.r[e.code].map(function(t){return sayRef(e,t);}).join('<br>')+'</span></div>';
   });
   if(lang)h+='</div>';
-  if(open&&notes.length)h+='<div class="sec notes"><p class="as">Notes in the register</p>'+notes.map(function(n){return '<p>'+esc(n)+'</p>';}).join('')+'</div>';
-  return '<article class="s'+(can?' tap':'')+'" data-i="'+s.i+'">'+h+'</article>';
+  if(notes.length)h+='<div class="sec notes">'+notes.map(function(n){return '<p>Note: '+esc(n)+'</p>';}).join('')+'</div>';
+  return '<article class="s">'+h+'</article>';
 }
 
 function draw(){
@@ -470,19 +466,10 @@ function drawLangs(gone){
     try{localStorage.setItem('xreflangs',JSON.stringify(PICKED));}catch(e){}
     draw();
   };
-  $('q').oninput=function(){OPEN={};draw();};
-  $('q').onkeydown=function(ev){if(ev.key==='Escape'){this.value='';OPEN={};draw();}};
+  $('q').oninput=function(){draw();};
+  $('q').onkeydown=function(ev){if(ev.key==='Escape'){this.value='';draw();}};
   $('form').onsubmit=function(ev){ev.preventDefault();$('q').blur();};
-  $('clear').onclick=function(){$('q').value='';OPEN={};draw();window.scrollTo(0,0);};
-  $('out').onclick=function(ev){
-    var a=ev.target.closest('.tap'); if(!a||String(window.getSelection()))return;
-    var i=a.getAttribute('data-i'), key=ev.target.tagName==='BUTTON';
-    OPEN[i]=!OPEN[i]; draw();
-    a=document.querySelector('.s[data-i="'+i+'"]');
-    if(key)a.querySelector('h3 button').focus({preventScroll:true});
-    if(!OPEN[i]&&a.getBoundingClientRect().top<0)a.scrollIntoView({block:'start'});
-  };
-
+  $('clear').onclick=function(){$('q').value='';draw();window.scrollTo(0,0);};
   first=walk(today(),1); setDay(first.id,first.when);
 })();
 </script>
