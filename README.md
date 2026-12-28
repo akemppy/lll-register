@@ -90,28 +90,30 @@ opens on, with its date. The arrows step through the dated days in order. When a
 on a Sunday the arrows stop on both. Tapping the day's name opens the list of all days. A day
 with no sermons (Holy Thursday in this register) is never offered.
 
-**Languages.** One line says which are showing; Change opens the buttons. Picks are
-remembered. The postilla printed in Swedish and Norwegian shows under either, so it has no
+**Languages.** English, Finnish and Swedish have buttons, with English on to start (Alex,
+2026-12-28); More shows the rest. A language that is on keeps its button when More is closed.
+Picks are remembered. The postilla printed in Swedish and Norwegian shows under either, so it has no
 button of its own. Sermons with nothing in the picked languages are counted in a line at the
 bottom ("3 more not in Latvian") instead of shown as empty cards.
 
-**Search**, one box:
+**Search**, one box. Results come up as you type, in the same layout: the headline reads
+"Results for ..." with a link back to the day you were on. Enough of one day's name to be sure
+(`palm`) simply opens that day. Nothing pops up when the box is tapped.
 - a day: `Christmas`, `1st after Trinity`
 - a Bible text: `Matt 21`, `Matt21`, `matthew 21:9`, `1 John 2`. Chapter and verse are read as
   numbers, so `Matt 2` is chapter 2 and never chapter 21.
 - a book and number: `Third Postilla 54`, `panula 33`, or the register's code, `III 54`. The
-  line asked for is highlighted. Tapping the empty box, or typing just a book's name, lists
-  the books to tap.
+  line asked for is highlighted.
 - a number alone: that number in every book showing.
 
 A register code wins over a Bible book (`Pr 3` is Propovedi, `Prov 3` is Proverbs), and a Bible
 book wins over part of a book's name.
 
-**A sermon.** Bible text, then book and number by language, with no authors or years. Tapping it
+**A sermon** is a box, as in the original: Bible text on top, then book and number by language, with no authors or years. Tapping it
 opens every book it is in, with the register's codes, and the register's notes. The register's
 own wording of the day shows only when it says something the day's name doesn't.
 
-Light or dark follows the phone or computer.
+Always dark, in the original dark blue (Alex, 2026-12-28).
 
 ## The church calendar
 `churchDayId()` implements the historic Nordic Lutheran year the register is written
