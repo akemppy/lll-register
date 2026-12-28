@@ -43,7 +43,7 @@ h1{font-size:20px;line-height:1.3;margin:0}
 #when{margin:0;color:var(--dim)}
 .link{color:var(--acc);text-decoration:underline;text-underline-offset:3px;min-height:44px}
 
-.show{margin:0;padding:12px 0 10px;color:var(--dim)}
+.show{margin:0;padding:8px 0 6px;font-size:16px;color:var(--dim)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 #langs{margin-top:16px}
 #langs .chip{font-size:17px;padding:8px 12px}
@@ -51,24 +51,24 @@ h1{font-size:20px;line-height:1.3;margin:0}
 .chip{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 13px;min-height:44px;text-align:left}
 .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
 
-.grp{font:600 23px/1.25 var(--title);margin:22px 0 10px}
-.show+#out .grp:first-child{margin-top:6px}
-.s{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.grp{font:600 21px/1.25 var(--title);margin:16px 0 7px}
+.show+#out .grp:first-child{margin-top:4px}
+.s{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;margin-bottom:8px;overflow:hidden}
 .s.tap{cursor:pointer}
-.hd{background:var(--field);padding:9px 14px}
-.s h3{font-size:18px;line-height:1.35;margin:0}
-.as{margin:2px 0 0;font-size:16px;color:var(--dim)}
-.sec{padding:8px 14px;border-top:1px solid var(--line)}
-.lg{margin:0;font-size:15px;color:var(--acc)}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:2px 0}
-.row.hit{background:var(--tint);margin:0 -8px;padding:2px 8px;border-radius:6px}
-.row .code{color:var(--dim);font-size:15px;margin-left:6px;white-space:nowrap}
-.row .no{text-align:right;color:var(--dim);font-size:16px}
-.row .no b{font-size:21px;color:var(--acc);font-variant-numeric:tabular-nums}
+.hd{background:var(--field);padding:6px 12px}
+.s h3{font-size:16px;line-height:1.35;margin:0}
+.s h3 button{font-weight:inherit;text-align:left}
+.as{margin:0;font-size:14px;color:var(--dim)}
+.sec{padding:4px 12px;border-top:1px solid var(--line)}
+.lg{margin:0;font-size:14px;color:var(--acc)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:0;font-size:16px;line-height:1.6}
+.row.hit{background:var(--tint);margin:0 -8px;padding:0 8px;border-radius:6px}
+.row .code{color:var(--dim);font-size:14px;margin-left:6px;white-space:nowrap}
+.row .no{text-align:right;color:var(--dim);font-size:14px}
+.row .no b{font-size:18px;color:var(--acc);font-variant-numeric:tabular-nums}
 .row .one{white-space:nowrap}
-.sec.act{padding-top:0;padding-bottom:0}
-.notes{font-size:16px}
-.notes p{margin:0 0 4px;white-space:pre-line}
+.notes{font-size:15px}
+.notes p{margin:0 0 2px;white-space:pre-line}
 .msg{padding:18px 0;margin:0}
 .more{color:var(--dim);padding:14px 0;margin:0}
 .foot{font-size:15px;color:var(--dim);margin-top:34px}
@@ -352,19 +352,18 @@ function sermon(s,id,res){
       hit=function(e){return !!(res&&res.eds&&res.eds.indexOf(e)>=0&&hasRef(s,e,res.ref));},
       show=all.filter(function(e){return open||isShown(e)||hit(e);}),
       notes=s.n.map(function(k){return NOTES[k];}).filter(function(n){return n&&n!=='n/a';}),
-      more=ED.filter(function(e){return s.r[e.code]&&!isShown(e)&&!hit(e);}).length, w=wording(s,id), lang='', h='';
-  h+='<div class="hd"><h3>'+esc(s.t.join(' and ')||'No text')+'</h3>';
+      more=ED.filter(function(e){return s.r[e.code]&&!isShown(e)&&!hit(e);}).length, can=more||notes.length, w=wording(s,id), lang='', h='', text=esc(s.t.join(' and ')||'No text'),
+      plain=PICKED.length===1&&show.every(function(e){return e.lang===PICKED[0];});     /* one language: its button already says so */
+  h+='<div class="hd"><h3>'+(can?'<button type="button" aria-expanded="'+open+'">'+text+'</button>':text)+'</h3>';
   if(w)h+='<p class="as">Listed as '+esc(w)+'</p>';
   h+='</div>';
   show.forEach(function(e){
-    if(e.lang!==lang){h+=(lang?'</div>':'')+'<div class="sec"><p class="lg">';lang=e.lang;h+=esc(e.langs.join(' and '))+'</p>';}
+    if(e.lang!==lang){h+=(lang?'</div>':'')+'<div class="sec">'+(plain?'':'<p class="lg">'+esc(e.langs.join(' and '))+'</p>');lang=e.lang;}
     h+='<div class="row'+(hit(e)?' hit':'')+'"><span>'+esc(e.name)+(open?'<span class="code">'+esc(e.code)+'</span>':'')+
       '</span><span class="no">'+s.r[e.code].map(function(t){return sayRef(e,t);}).join('<br>')+'</span></div>';
   });
   if(lang)h+='</div>';
   if(open&&notes.length)h+='<div class="sec notes"><p class="as">Notes in the register</p>'+notes.map(function(n){return '<p>'+esc(n)+'</p>';}).join('')+'</div>';
-  var can=more||notes.length;
-  if(can)h+='<div class="sec act"><button class="link" aria-expanded="'+open+'">'+(open?'Show less':more?'See all '+all.length+' books':'See notes')+'</button></div>';
   return '<article class="s'+(can?' tap':'')+'" data-i="'+s.i+'">'+h+'</article>';
 }
 
@@ -480,7 +479,7 @@ function drawLangs(gone){
     var i=a.getAttribute('data-i'), key=ev.target.tagName==='BUTTON';
     OPEN[i]=!OPEN[i]; draw();
     a=document.querySelector('.s[data-i="'+i+'"]');
-    if(key)a.querySelector('.link').focus({preventScroll:true});
+    if(key)a.querySelector('h3 button').focus({preventScroll:true});
     if(!OPEN[i]&&a.getBoundingClientRect().top<0)a.scrollIntoView({block:'start'});
   };
 

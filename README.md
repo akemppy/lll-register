@@ -110,7 +110,9 @@ A register code wins over a Bible book (`Pr 3` is Propovedi, `Prov 3` is Proverb
 book wins over part of a book's name.
 
 **A sermon** is a box, as in the original: Bible text on top, then book and number by language, with no authors or years. Tapping it
-opens every book it is in, with the register's codes, and the register's notes. The register's
+opens every book it is in, with the register's codes, and the register's notes; tapping again
+closes it. No line says so: Alex took "See all 5 books" off to keep it compact (2026-12-28).
+With one language on, the box leaves the language's name out. The register's
 own wording of the day shows only when it says something the day's name doesn't.
 
 Always dark, in the original dark blue (Alex, 2026-12-28).
